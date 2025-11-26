@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gumroad Intelligence Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Section -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title">
+          <span class="logo-icon">📊</span>
+          Gumroad Intel PRO
+        </h1>
+        <div class="connection-status">
+          <div class="status-indicator connected"></div>
+          <span class="status-text">Connected to Gumroad</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Dashboard -->
+    <section class="stats-dashboard">
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+          <div class="stat-label">TOTAL PRODUCTS</div>
+          <div class="stat-value" id="productCount">0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+          <div class="stat-label">EST. REVENUE</div>
+          <div class="stat-value" id="totalRevenue">$0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-info">
+          <div class="stat-label">CATEGORIES</div>
+          <div class="stat-value" id="categoryCount">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="progress-section">
+      <div class="progress-header">
+        <span class="progress-label">Collection Progress</span>
+        <span class="progress-text" id="progressText">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <!-- Control Section -->
+    <section class="control-section">
+      <button id="startBtn" class="btn btn-primary btn-large">
+        <span class="btn-icon">🚀</span>
+        Start Smart Scraping
+      </button>
+      <div class="button-group">
+        <button id="stopBtn" class="btn btn-secondary">
+          <span class="btn-icon">⏹️</span>
+          Stop
+        </button>
+        <button id="exportBtn" class="btn btn-success">
+          <span class="btn-icon">📥</span>
+          Export CSV
+        </button>
+      </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-navigation">
+      <button class="tab-btn active" data-tab="scraper">
+        <span class="tab-icon">🔍</span>
+        Scraper
+      </button>
+      <button class="tab-btn" data-tab="insights">
+        <span class="tab-icon">🤖</span>
+        AI Insights
+      </button>
+      <button class="tab-btn" data-tab="settings">
+        <span class="tab-icon">⚙️</span>
+        Settings
+      </button>
+    </nav>
+
+    <!-- Tab Content -->
+    <main class="tab-content">
+      <!-- Scraper Tab -->
+      <div id="scraperTab" class="tab-pane active">
+        <div class="log-container">
+          <div class="log-header">
+            <h3>Activity Log</h3>
+            <button id="clearLogBtn" class="btn-text">Clear</button>
+          </div>
+          <div class="log-content" id="statusLog">
+            <div class="log-entry info">
+              <span class="timestamp">[11:48:25]</span>
+              <span class="message">Ready to start scraping Gumroad products...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insights Tab -->
+      <div id="insightsTab" class="tab-pane">
+        <div class="insights-header">
+          <h3>Market Intelligence</h3>
+          <div class="insights-stats">
+            <span id="insightProductCount">0 products analyzed</span>
+          </div>
+        </div>
+        <div class="insights-content" id="insightsContent">
+          <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <h4>No Data Available</h4>
+            <p>Start scraping to generate AI-powered market insights</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div id="settingsTab" class="tab-pane">
+        <div class="settings-section">
+          <h3>Scraping Settings</h3>
+          <div class="setting-item">
+            <label for="maxProducts">Maximum Products</label>
+            <input type="number" id="maxProducts" value="200" min="10" max="1000">
+          </div>
+          <div class="setting-item">
+            <label for="scrollDelay">Scroll Delay (ms)</label>
+            <input type="number" id="scrollDelay" value="2000" min="500" max="5000">
+          </div>
+          <div class="setting-item">
+            <label class="checkbox-label">
+              <input type="checkbox" id="autoExport">
+              <span class="checkmark"></span>
+              Auto-export when complete
+            </label>
+          </div>
+        </div>
+        
+        <div class="settings-section">
+          <h3>Data Preferences</h3>
+          <div class="setting-item">
+            <label class="checkbox-label">
+              <input type="checkbox" id="estimateRevenue" checked>
+              <span class="checkmark"></span>
+              Estimate revenue metrics
+            </label>
+          </div>
+          <div class="setting-item">
+            <label class="checkbox-label">
+              <input type="checkbox" id="analyzeTrends" checked>
+              <span class="checkmark"></span>
+              Enable AI trend analysis
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Gumroad Intelligence Pro",
+  "version": "1.2.0",
+  "description": "Professional market research tool for Gumroad - Analyze trends, estimate revenue, and discover profitable niches",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://gumroad.com/*",
+    "https://*.gumroad.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Gumroad Intelligence Pro"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gumroad.com/discover*",
+        "https://gumroad.com/*/discover*",
+        "https://*.gumroad.com/discover*"
+      ],
+      "js": ["contentScript.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [{
+    "resources": ["ml_engine.js"],
+    "matches": ["https://gumroad.com/*"]
+  }]
+}
